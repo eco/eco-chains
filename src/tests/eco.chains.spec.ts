@@ -85,12 +85,13 @@ describe('Eco Chains', () => {
     expect(obj.getChain(1)).toEqual(rpcs)
   })
 
-  it('should do nothing rpc is not supported', async () => {
+  it('keeps public defaults and filters Alchemy URLs without a key', () => {
     const rpcs = getRpcUrls({ default: defaults, alchemy })
     mockViemExtract.mockReturnValue(rpcs)
-    const obj = new EcoChains({})
-    expect(obj).toBeDefined()
-    expect(obj.getChain(1)).toEqual(rpcs)
+    expect(new EcoChains({}).getChain(1).rpcUrls).toEqual({
+      default: defaults,
+      alchemy: { http: [], webSocket: [] },
+    })
   })
 
   it('should replace the supported chain with an api key', async () => {

@@ -1,27 +1,8 @@
-const mockViemExtract = jest.fn()
-import { cloneDeep } from 'lodash'
 import { EcoChains } from '../eco.chains'
 import { arc } from '../definitions/arc'
 
-// getChain shallow-copies rpcUrls, so RPC url groups on the shared chain
-// definitions are mutated across calls. Mirror eco.chains.spec.ts and return
-// a deep clone from extractChain so each test gets a pristine definition.
-jest.mock('viem', () => {
-  return {
-    ...jest.requireActual('viem'),
-    extractChain: mockViemExtract,
-  }
-})
-
 describe('Arc mainnet chain', () => {
   const ARC_CHAIN_ID = 5042
-
-  beforeEach(() => {
-    mockViemExtract.mockReset()
-    mockViemExtract.mockImplementation((args) =>
-      cloneDeep(jest.requireActual('viem').extractChain(args)),
-    )
-  })
 
   it('should define the arc mainnet chain correctly', () => {
     expect(arc.id).toBe(ARC_CHAIN_ID)
