@@ -1,24 +1,8 @@
-const mockViemExtract = jest.fn()
-import { cloneDeep } from 'lodash'
 import { EcoChains } from '../eco.chains'
 import { robinhood } from '../definitions/robinhood'
 
-jest.mock('viem', () => {
-  return {
-    ...jest.requireActual('viem'),
-    extractChain: mockViemExtract,
-  }
-})
-
 describe('Robinhood Chain mainnet', () => {
   const ROBINHOOD_CHAIN_ID = 4663
-
-  beforeEach(() => {
-    mockViemExtract.mockReset()
-    mockViemExtract.mockImplementation((args) =>
-      cloneDeep(jest.requireActual('viem').extractChain(args)),
-    )
-  })
 
   it('should define Robinhood Chain mainnet correctly', () => {
     expect(robinhood.id).toBe(ROBINHOOD_CHAIN_ID)

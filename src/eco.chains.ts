@@ -110,32 +110,25 @@ export class EcoChains {
       throw new Error(`Chain with ID ${chainID} not found`)
     }
 
-    // Create a new rpcUrls object to avoid modifying the original
-    const newRpcUrls: EcoChain['rpcUrls'] = { ...chain.rpcUrls }
-
-    // Iterate over each RPC URL group in the chain
-    Object.values(newRpcUrls).forEach((rpcUrlGroup) => {
-      // Process http URLs
-      if (rpcUrlGroup.http) {
-        rpcUrlGroup.http = this.processRpcUrls(rpcUrlGroup.http)
+    // Resolve credentials on a copy of each provider group. The registry is shared.
+    const rpcUrls = { ...chain.rpcUrls }
+    for (const [provider, group] of Object.entries(chain.rpcUrls)) {
+      rpcUrls[provider] = {
+        ...group,
+        ...(group.http && { http: this.processRpcUrls(group.http) }),
+        ...(group.webSocket && {
+          webSocket: this.processRpcUrls(group.webSocket),
+        }),
       }
-
-      // Process webSocket URLs
-      if (rpcUrlGroup.webSocket) {
-        rpcUrlGroup.webSocket = this.processRpcUrls(rpcUrlGroup.webSocket)
-      }
-    })
-
-    // Assign the updated rpcUrls back to the chain object
-    chain.rpcUrls = newRpcUrls
+    }
 
     // If a `custom` group is not explicitly defined, create one from the last
     // available non-default provider that has valid RPCs to ensure backward compatibility.
-    if (!chain.rpcUrls.custom) {
-      const nonDefaultKeys = Object.keys(chain.rpcUrls)
+    if (!rpcUrls.custom) {
+      const nonDefaultKeys = Object.keys(rpcUrls)
         .filter((key) => key !== 'default')
         .filter((key) => {
-          const provider = chain.rpcUrls[key]
+          const provider = rpcUrls[key]
           // Check if provider has at least one non-empty URL array
           return (
             (provider.http && provider.http.length > 0) ||
@@ -145,11 +138,11 @@ export class EcoChains {
 
       if (nonDefaultKeys.length > 0) {
         const lastProviderKey = nonDefaultKeys[nonDefaultKeys.length - 1]
-        chain.rpcUrls.custom = chain.rpcUrls[lastProviderKey]
+        rpcUrls.custom = rpcUrls[lastProviderKey]
       }
     }
 
-    return chain
+    return { ...chain, rpcUrls }
   }
 
   /**
