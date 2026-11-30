@@ -1,3 +1,10 @@
+# [2.6.0](https://github.com/eco/eco-chains/compare/v2.5.0...v2.6.0) (2026-11-30)
+
+
+### Features
+
+* **chains:** add Zero EVM mainnet and USDT0 ([#117](https://github.com/eco/eco-chains/issues/117)) ([c93c271](https://github.com/eco/eco-chains/commit/c93c2710acfd07dcc00a96f63e538dec88055c2f))
+
 # [2.5.0](https://github.com/eco/eco-chains/compare/v2.4.0...v2.5.0) (2026-09-16)
 
 
