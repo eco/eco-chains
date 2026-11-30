@@ -41,6 +41,7 @@ import {
   tronShasta,
   unichain,
   worldchain,
+  zeroEvm,
 } from './definitions/index'
 import { EcoChains } from './eco.chains'
 import { EcoChain } from './chain.interface'
@@ -93,6 +94,7 @@ export const EcoRoutesChains = [
   tronShasta,
   unichain,
   worldchain,
+  zeroEvm,
 ] as EcoChain[]
 
 export const EcoRouteChainMap = EcoRoutesChains.reduce(
