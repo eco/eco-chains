@@ -45,6 +45,10 @@ export const ethereum: EcoChain = {
       address: '0xe343167631d89B6Ffc58B88d6b7fB0228795491D',
       decimals: 6,
     },
+    USD1: {
+      address: '0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d',
+      decimals: 18,
+    },
   },
 }
 
